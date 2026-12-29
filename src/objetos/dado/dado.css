@@ -1,0 +1,10 @@
+.dado { width: 140px; height: 140px; }
+.dado--jogando { animation: rolar-dado 900ms ease-in-out; }
+
+@keyframes rolar-dado {
+  0% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(-40px, -40px) rotate(270deg); }
+  55% { transform: translate(30px, 0) rotate(520deg); }
+  75% { transform: translate(14px, -16px) rotate(650deg); }
+  100% { transform: translate(0, 0) rotate(720deg); }
+}

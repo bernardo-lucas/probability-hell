@@ -1,0 +1,14 @@
+.moeda { width: 140px; height: 140px; }
+.moeda--jogando { animation: girar-moeda 900ms ease-in-out; }
+
+@keyframes girar-moeda {
+  0% { transform: translateY(0) scaleY(1); }
+  12% { transform: translateY(-24px) scaleY(0.1); }
+  25% { transform: translateY(-44px) scaleY(1); }
+  37% { transform: translateY(-56px) scaleY(0.1); }
+  50% { transform: translateY(-60px) scaleY(1); }
+  62% { transform: translateY(-52px) scaleY(0.1); }
+  75% { transform: translateY(-36px) scaleY(1); }
+  87% { transform: translateY(-16px) scaleY(0.1); }
+  100% { transform: translateY(0) scaleY(1); }
+}

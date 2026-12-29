@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas de design</title>
+<script type="module">import '@fontsource/fredoka/400.css'; import '@fontsource/fredoka/600.css'; import '@fontsource/fredoka/700.css';</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #16141a; font-family: Fredoka, system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px; }
+.tela { width: 340px; background: var(--fundo); color: var(--tinta); border-radius: 28px; padding: 18px; }
+h2 { font-size: 13px; margin: 0 0 12px; font-weight: 600; }
+.logo { width: 100%; display: block; }
+.lema { text-align: center; margin: 8px 0 18px; }
+label { font-size: 13px; font-weight: 600; }
+.semente, nav, .jogar { display: flex; gap: 10px; }
+input, .btn { font: inherit; font-weight: 600; color: var(--tinta); background: var(--cartao); border: 3px solid var(--tinta); border-radius: 999px; min-height: 46px; padding: 0 18px; }
+input { flex: 1; min-width: 0; letter-spacing: 2px; }
+.btn { box-shadow: 3px 4px 0 var(--tinta); cursor: pointer; }
+.btn:active { transform: translate(3px, 4px); box-shadow: none; }
+.btn.ativo, .btn.forte { background: var(--destaque); }
+nav { margin: 16px 0; } nav .btn, .jogar .btn { flex: 1; }
+.bloco { background: var(--cartao); border: 3px solid var(--tinta); border-radius: 26px; box-shadow: 5px 6px 0 var(--tinta); padding: 16px; margin-bottom: 18px; }
+.palco { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.palco strong { font-size: 24px; } .jogar { width: 100%; }
+h3 { margin: 0 0 12px; font-size: 16px; }
+.linha { display: grid; grid-template-columns: 52px 1fr 40px; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.trilho { position: relative; height: 20px; border: 2px solid var(--tinta); border-radius: 999px; background: #fff; }
+.trilho i { position: absolute; inset: 0 auto 0 0; background: var(--destaque); border-right: 2px solid var(--tinta); border-radius: 999px; }
+.trilho u { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; background: var(--tinta); }
+</style></head><body>
+<section class="tela" style="--fundo:#C9B8FF;--tinta:#2E1A66;--destaque:#D4FF4F;--cartao:#F4F0FF">
+  <h2>A · Lavanda e lima</h2>
+  <img class="logo" src="logos/probability_hell_lavanda_lima.svg" alt="Probability Hell">
+  <p class="lema">Jogue muitas vezes e veja a sorte virar matemática.</p>
+  <label>Sua semente</label>
+  <div class="semente"><input value="CLAUDEAI" readonly><button class="btn">Sortear</button></div>
+  <nav><button class="btn ativo">Moeda</button><button class="btn">Dado</button></nav>
+  <div class="bloco palco"><svg viewBox="0 0 110 116" width="120" aria-label="Moeda"><circle cx="58" cy="62" r="50" fill="var(--tinta)"/><circle cx="52" cy="54" r="48" fill="var(--destaque)" stroke="var(--tinta)" stroke-width="6"/><text x="52" y="63" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tinta)">CARA</text></svg><strong>Deu cara!</strong>
+    <div class="jogar"><button class="btn forte">1×</button><button class="btn forte">10×</button><button class="btn forte">100×</button></div>
+  </div>
+  <div class="bloco"><h3>Observado x esperado</h3><div class="linha"><b>Cara</b><div class="trilho"><i style="width:54%"></i><u></u></div><span>54%</span></div><div class="linha"><b>Coroa</b><div class="trilho"><i style="width:46%"></i><u></u></div><span>46%</span></div></div>
+</section>
+<section class="tela" style="--fundo:#FFD9C2;--tinta:#2B0A14;--destaque:#FF5B2E;--cartao:#FFF3EA">
+  <h2>B · Inferno</h2>
+  <img class="logo" src="logos/probability_hell_inferno.svg" alt="Probability Hell">
+  <p class="lema">Jogue muitas vezes e veja a sorte virar matemática.</p>
+  <label>Sua semente</label>
+  <div class="semente"><input value="CLAUDEAI" readonly><button class="btn">Sortear</button></div>
+  <nav><button class="btn ativo">Moeda</button><button class="btn">Dado</button></nav>
+  <div class="bloco palco"><svg viewBox="0 0 110 116" width="120" aria-label="Moeda"><circle cx="58" cy="62" r="50" fill="var(--tinta)"/><circle cx="52" cy="54" r="48" fill="var(--destaque)" stroke="var(--tinta)" stroke-width="6"/><text x="52" y="63" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tinta)">CARA</text></svg><strong>Deu cara!</strong>
+    <div class="jogar"><button class="btn forte">1×</button><button class="btn forte">10×</button><button class="btn forte">100×</button></div>
+  </div>
+  <div class="bloco"><h3>Observado x esperado</h3><div class="linha"><b>Cara</b><div class="trilho"><i style="width:54%"></i><u></u></div><span>54%</span></div><div class="linha"><b>Coroa</b><div class="trilho"><i style="width:46%"></i><u></u></div><span>46%</span></div></div>
+</section>
+<section class="tela" style="--fundo:#F6B7C8;--tinta:#8A0F2B;--destaque:#FFF0A8;--cartao:#FFF9E6">
+  <h2>C · Cereja e manteiga</h2>
+  <img class="logo" src="logos/probability_hell_cereja_manteiga.svg" alt="Probability Hell">
+  <p class="lema">Jogue muitas vezes e veja a sorte virar matemática.</p>
+  <label>Sua semente</label>
+  <div class="semente"><input value="CLAUDEAI" readonly><button class="btn">Sortear</button></div>
+  <nav><button class="btn ativo">Moeda</button><button class="btn">Dado</button></nav>
+  <div class="bloco palco"><svg viewBox="0 0 110 116" width="120" aria-label="Moeda"><circle cx="58" cy="62" r="50" fill="var(--tinta)"/><circle cx="52" cy="54" r="48" fill="var(--destaque)" stroke="var(--tinta)" stroke-width="6"/><text x="52" y="63" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tinta)">CARA</text></svg><strong>Deu cara!</strong>
+    <div class="jogar"><button class="btn forte">1×</button><button class="btn forte">10×</button><button class="btn forte">100×</button></div>
+  </div>
+  <div class="bloco"><h3>Observado x esperado</h3><div class="linha"><b>Cara</b><div class="trilho"><i style="width:54%"></i><u></u></div><span>54%</span></div><div class="linha"><b>Coroa</b><div class="trilho"><i style="width:46%"></i><u></u></div><span>46%</span></div></div>
+</section></body></html>

@@ -1,0 +1,78 @@
+/* Visual neutro: a cor fica para os baralhos e objetos. */
+:root {
+  color-scheme: light dark;
+  --fundo: #edeae3; --cartao: #fbf9f4; --texto: #1f1c19; --suave: #57524b;
+  --linha: #cfc9bf; --serie: #a8a29a; --marca: #1f1c19;
+  font-family: Fredoka, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #1e1d1c; --cartao: #2b2a28; --texto: #f1ede4; --suave: #bdb8ae;
+    --linha: #4a4844; --serie: #77736c; --marca: #f1ede4;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 1rem; margin: 0 0 12px; }
+header { text-align: center; margin-bottom: 20px; }
+h1 { margin: 0; }
+h1 img { width: min(240px, 70%); height: auto; }
+
+nav { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+button {
+  min-height: 46px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--texto);
+  background: var(--cartao); color: var(--texto); font: inherit; font-weight: 600; cursor: pointer;
+}
+button:active:not(:disabled) { filter: brightness(0.85); }
+button:disabled { opacity: 0.45; cursor: default; }
+button[aria-pressed="true"], button.principal { background: var(--texto); color: var(--fundo); }
+button.secundario { border-color: var(--linha); }
+button.link { min-height: 32px; padding: 0 4px; border: 0; background: none; font-weight: 400; text-decoration: underline; color: var(--suave); }
+
+footer { margin-top: 32px; text-align: center; font-size: 0.85rem; color: var(--suave); }
+footer b { letter-spacing: 1px; }
+.erro { color: var(--texto); font-weight: 600; }
+.semente { max-width: 420px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.semente div { display: flex; gap: 8px; }
+.semente input {
+  flex: 1; width: 100%; min-width: 0; min-height: 46px; padding: 8px 18px; border-radius: 999px;
+  border: 2px solid var(--texto); background: var(--cartao); color: var(--texto); font: inherit; letter-spacing: 2px;
+}
+.receita { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.85rem; margin: 12px 0 0; }
+.receita dt { color: var(--suave); }
+.receita dd { margin: 0; overflow-wrap: anywhere; }
+
+.painel { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .painel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.cartao { background: var(--cartao); border: 2px solid var(--texto); border-radius: 26px; padding: 16px; }
+.palco { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
+.resultado { text-align: center; font-weight: 600; min-height: 1.5em; }
+.botoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.nota { color: var(--suave); font-size: 0.85rem; overflow-wrap: anywhere; }
+
+.legenda { display: flex; gap: 16px; font-size: 0.85rem; color: var(--suave); margin-bottom: 8px; }
+.chave { display: inline-block; vertical-align: middle; margin-right: 4px; }
+.chave--barra { width: 12px; height: 12px; border-radius: 3px; background: var(--serie); }
+.chave--marca { width: 2px; height: 16px; background: var(--marca); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; white-space: nowrap; width: 1%; }
+th:first-child { text-align: left; }
+thead th { color: var(--suave); font-weight: 500; }
+tbody tr { border-top: 1px solid var(--linha); }
+tbody tr:hover { background: var(--fundo); }
+th.trilho, td.trilho { width: 100%; padding-inline: 8px; }
+.area { position: relative; height: 20px; }
+.barra { position: absolute; inset: 3px auto 3px 0; background: var(--serie); border-radius: 0 4px 4px 0; transition: width 300ms; }
+.marca { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--marca); box-shadow: 0 0 0 1px var(--cartao); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.historico { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.historico li { border: 1px solid var(--linha); border-radius: 6px; padding: 4px 8px; font-size: 0.85rem; }
+section section { margin-top: 20px; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .moeda--jogando, .dado--jogando { animation: none !important; }
+  .barra { transition: none; }
+}
