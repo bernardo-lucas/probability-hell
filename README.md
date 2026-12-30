@@ -29,7 +29,7 @@ da Wikimedia. Serve para aprender probabilidade, não para sorteios que valham d
 
 ## Ideias para continuar
 
-- Cenas animadas com PixiJS, começando pelo campo de futebol (23 pessoas); o texto e os botões seguem em React
+- Mais cenas animadas com PixiJS (o campo de futebol já usa); o texto e os botões seguem em React
 - Átomos da Terra x ordens de um baralho
 - Falácia do apostador, o falsário de sequências, Monty Hall
 - "Seu outro eu" em um universo infinito (com as condições explicadas)

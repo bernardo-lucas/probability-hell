@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource/fredoka": "^6.0.0",
+    "pixi.js": "^8.24.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

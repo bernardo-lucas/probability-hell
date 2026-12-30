@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { porcento } from '../compartilhado/formato.ts';
 import { lerToque } from '../compartilhado/toque.ts';
 import { useSorteio } from '../compartilhado/useSorteio.ts';
@@ -17,6 +17,9 @@ interface Props {
   semente: string;
   abrirLaboratorio: () => void;
 }
+
+// O PixiJS só é baixado quando o campo aparece.
+const CampoPixi = lazy(() => import('./CampoPixi.tsx'));
 
 type Cena = 'moeda' | 'campo' | 'fim';
 
@@ -124,17 +127,17 @@ export function Historia({ reserva, semente, abrirLaboratorio }: Props) {
           )}
         </Fala>
 
-        <ul className="campo" aria-label="Aniversários das pessoas em campo">
-          {Array.from({ length: PESSOAS_EM_CAMPO }, (_, i) => {
-            const par = dias !== null && repetidos.has(dias[i]);
-            return (
-              <li key={i} className={par ? 'par' : undefined}>
-                <b>{i === PESSOAS_EM_CAMPO - 1 ? 'Juiz' : i + 1}</b>
-                <span>{dias ? data(dias[i]) : '?'}</span>
-                {par && <span className="so-leitor">, data repetida</span>}
-              </li>
-            );
-          })}
+        <Suspense fallback={<p className="placar">Chamando o time…</p>}>
+          <CampoPixi dias={dias} data={data} />
+        </Suspense>
+        {/* A mesma informação em texto, para leitores de tela. */}
+        <ul className="so-leitor" aria-label="Aniversários das pessoas em campo">
+          {Array.from({ length: PESSOAS_EM_CAMPO }, (_, i) => (
+            <li key={i}>
+              {i === PESSOAS_EM_CAMPO - 1 ? 'Juiz' : `Jogador ${i + 1}`}: {dias ? data(dias[i]) : 'sem data'}
+              {dias && repetidos.has(dias[i]) && ', data repetida'}
+            </li>
+          ))}
         </ul>
 
         <div className="escolhas">

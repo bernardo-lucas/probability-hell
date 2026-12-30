@@ -6,13 +6,6 @@
 .cena .palco { height: 210px; }
 .escolhas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .escolhas button { flex: 1 1 160px; }
-.campo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
-.campo li {
-  display: flex; flex-direction: column; align-items: center; padding: 6px 2px;
-  border: 2px solid var(--texto); border-radius: 16px; background: var(--cartao);
-  font-size: 0.8rem; font-variant-numeric: tabular-nums;
-}
-.campo li.par { background: var(--texto); color: var(--fundo); }
 .placar { text-align: center; margin: 0; }
 details { text-align: center; }
 summary { cursor: pointer; font-weight: 600; min-height: 32px; }
